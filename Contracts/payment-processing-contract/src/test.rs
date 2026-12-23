@@ -10,7 +10,7 @@ use crate::{
         PaymentStats, PaymentStatus, ProfileUpdateData, RefundRequest, RefundStatus, SortField,
         SortOrder,
     },
-    PaymentProcessingContract, PaymentProcessingContractClient,
+    PaymentProcessingContract, PaymentProcessingContractClient, CONTRACT_VERSION,
 };
 use alloc::format;
 use soroban_sdk::{
@@ -2109,5 +2109,17 @@ fn test_invalid_query_limit() {
     client.get_merchant_payment_history(
         &merchant, &None, &101, // Exceeds max limit
         &None, &None, &None,
+    );
+}
+
+#[test]
+fn test_get_version() {
+    let env = Env::default();
+    let contract_id = env.register(PaymentProcessingContract {}, ());
+    let client = PaymentProcessingContractClient::new(&env, &contract_id);
+
+    assert_eq!(
+        client.get_version(),
+        String::from_str(&env, CONTRACT_VERSION)
     );
 }
