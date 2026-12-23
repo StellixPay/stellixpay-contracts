@@ -2,7 +2,7 @@
 
 ## Overview
 
-Successfully implemented a comprehensive multi-signature payment system for the PayStell/paystell-contracts repository. The implementation extends the existing payment processing contract with full multi-signature functionality while maintaining compatibility with existing features.
+Successfully implemented a comprehensive multi-signature payment system for the StellixPay/stellixpay-contracts repository. The implementation extends the existing payment processing contract with full multi-signature functionality while maintaining compatibility with existing features.
 
 ## Key Features Implemented
 

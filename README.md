@@ -1,10 +1,10 @@
-# PayStell: scalable, secure, and decentralized smart contracts for Soroban Stellar.
+# StellixPay: scalable, secure, and decentralized smart contracts for Soroban Stellar.
 
 This README file provides documentation for the smart contracts.
 
 ## Overview
 
-PayStell is a comprehensive payment processing smart contract for the Stellar Soroban network, featuring merchant management, payment processing, refunds, multi-signature payments, and advanced payment history query capabilities.
+StellixPay is a comprehensive payment processing smart contract for the Stellar Soroban network, featuring merchant management, payment processing, refunds, multi-signature payments, and advanced payment history query capabilities.
 
 ## Prerequisites
 
@@ -29,7 +29,7 @@ docker --version
 
 ```bash
 git clone <repository-url>
-cd paystell-contracts
+cd stellixpay-contracts
 ```
 
 ### 2. Build the Contract
@@ -377,7 +377,7 @@ soroban contract deploy \
 ## Project Structure
 
 ```
-paystell-contracts/
+stellixpay-contracts/
 ├── Contracts/
 │   └── payment-processing-contract/
 │       ├── Cargo.toml

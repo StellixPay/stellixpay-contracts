@@ -362,4 +362,4 @@ cargo test --package upgradeable-proxy-contract
 
 ## License
 
-This contract is part of the PayStell contracts suite.
+This contract is part of the StellixPay contracts suite.
