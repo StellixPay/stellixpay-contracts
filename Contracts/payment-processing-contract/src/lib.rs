@@ -13,6 +13,9 @@ use soroban_sdk::{
     Map, String, Symbol, Vec,
 };
 
+/// Semantic version of this contract build.
+pub const CONTRACT_VERSION: &str = "1.0.0";
+
 // Note: In Soroban, we use the standard Vec from soroban_sdk, not alloc::vec
 use crate::{
     error::PaymentError,
@@ -233,6 +236,9 @@ pub trait PaymentProcessingTrait {
         admin: Address,
         period: u64,
     ) -> Result<(), PaymentError>;
+
+    /// Returns the semantic version of this contract build.
+    fn get_version(env: Env) -> String;
 }
 
 #[contract]
@@ -1707,6 +1713,10 @@ impl PaymentProcessingTrait for PaymentProcessingContract {
         env.events().publish(("cleanup_period_set",), period);
 
         Ok(())
+    }
+
+    fn get_version(env: Env) -> String {
+        String::from_str(&env, CONTRACT_VERSION)
     }
 }
 
