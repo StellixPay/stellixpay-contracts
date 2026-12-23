@@ -239,6 +239,9 @@ pub trait PaymentProcessingTrait {
 
     /// Returns the semantic version of this contract build.
     fn get_version(env: Env) -> String;
+
+    /// Returns the configured payment cleanup period in seconds.
+    fn get_cleanup_period(env: Env) -> u64;
 }
 
 #[contract]
@@ -1717,6 +1720,11 @@ impl PaymentProcessingTrait for PaymentProcessingContract {
 
     fn get_version(env: Env) -> String {
         String::from_str(&env, CONTRACT_VERSION)
+    }
+
+    fn get_cleanup_period(env: Env) -> u64 {
+        let storage = Storage::new(&env);
+        storage.get_cleanup_period()
     }
 }
 

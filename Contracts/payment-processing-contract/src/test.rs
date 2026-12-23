@@ -2113,6 +2113,24 @@ fn test_invalid_query_limit() {
 }
 
 #[test]
+fn test_get_cleanup_period() {
+    let env = Env::default();
+    let contract_id = env.register(PaymentProcessingContract {}, ());
+    let client = PaymentProcessingContractClient::new(&env, &contract_id);
+
+    // Default is 365 days
+    assert_eq!(client.get_cleanup_period(), 365 * 24 * 60 * 60);
+
+    let admin = Address::generate(&env);
+    env.mock_all_auths();
+    client.set_admin(&admin);
+    env.mock_all_auths();
+    client.set_payment_cleanup_period(&admin, &86400);
+
+    assert_eq!(client.get_cleanup_period(), 86400);
+}
+
+#[test]
 fn test_get_version() {
     let env = Env::default();
     let contract_id = env.register(PaymentProcessingContract {}, ());
